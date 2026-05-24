@@ -16,7 +16,7 @@ python scripts/pathvqa/convert_pathvqa.py \
     --format train \
     --output "$OUT_DIR/train_${PROMPT_STYLE}.json"
 
-deepspeed llava/train/train_mem.py \
+deepspeed llava/train/train.py \
     --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
     --deepspeed ./scripts/zero3.json \
     --model_name_or_path "$MODEL_PATH" \
