@@ -42,7 +42,7 @@ This creates files under `playground/data/pathvqa/`.
 ```bash
 CUDA_VISIBLE_DEVICES=0,1 \
 PVQA_ROOT=/root/autodl-tmp/pvqa \
-MODEL_PATH=liuhaotian/llava-v1.5-7b \
+MODEL_PATH=/root/autodl-tmp/hf-models/llava-v1.5-7b \
 MODEL_NAME=llava-v1.5-7b \
 PROMPT_STYLE=short_answer \
 bash scripts/pathvqa/eval_pathvqa_zeroshot.sh
@@ -59,7 +59,7 @@ playground/data/eval/pathvqa/answers/${MODEL_NAME}_${PROMPT_STYLE}/
 ```bash
 CUDA_VISIBLE_DEVICES=0,1 \
 PVQA_ROOT=/root/autodl-tmp/pvqa \
-MODEL_PATH=liuhaotian/llava-v1.5-7b \
+MODEL_PATH=/root/autodl-tmp/hf-models/llava-v1.5-7b \
 PROMPT_STYLE=short_answer \
 bash scripts/pathvqa/finetune_pathvqa_lora.sh
 ```
@@ -71,7 +71,7 @@ evaluate the LoRA checkpoint by passing `MODEL_PATH` and `MODEL_BASE`:
 CUDA_VISIBLE_DEVICES=0,1 \
 PVQA_ROOT=/root/autodl-tmp/pvqa \
 MODEL_PATH=./checkpoints/llava-v1.5-7b-pathvqa-lora-short_answer \
-MODEL_BASE=liuhaotian/llava-v1.5-7b \
+MODEL_BASE=/root/autodl-tmp/hf-models/llava-v1.5-7b \
 MODEL_NAME=llava-v1.5-7b-pathvqa-lora-short_answer \
 PROMPT_STYLE=short_answer \
 bash scripts/pathvqa/eval_pathvqa_zeroshot.sh

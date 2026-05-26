@@ -5,6 +5,7 @@ PVQA_ROOT=${PVQA_ROOT:-/root/autodl-tmp/pvqa}
 PROMPT_STYLE=${PROMPT_STYLE:-short_answer}
 OUT_DIR=${OUT_DIR:-./playground/data/pathvqa}
 MODEL_PATH=${MODEL_PATH:-liuhaotian/llava-v1.5-7b}
+VISION_TOWER=${VISION_TOWER:-/root/autodl-tmp/hf-models/clip-vit-large-patch14-336}
 OUTPUT_DIR=${OUTPUT_DIR:-./checkpoints/llava-v1.5-7b-pathvqa-lora-${PROMPT_STYLE}}
 
 mkdir -p "$OUT_DIR"
@@ -23,7 +24,7 @@ deepspeed llava/train/train.py \
     --version v1 \
     --data_path "$OUT_DIR/train_${PROMPT_STYLE}.json" \
     --image_folder "$PVQA_ROOT/images" \
-    --vision_tower openai/clip-vit-large-patch14-336 \
+    --vision_tower "$VISION_TOWER" \
     --mm_projector_type mlp2x_gelu \
     --mm_vision_select_layer -2 \
     --mm_use_im_start_end False \
